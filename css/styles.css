@@ -1,0 +1,173 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --ink: #0b1220;
+  --ink-soft: #111c2e;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --paper: #f7f5f0;
+  --hero: #efe8dc;
+  --line: #e6e1d8;
+}
+
+/* ---------- Typography ---------- */
+body {
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1f2937;
+  background-color: #ffffff;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+  font-family: "Sora", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+/* Smooth scrolling when clicking navbar links (respects reduced-motion) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---------- Navigation ---------- */
+.site-nav {
+  background-color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background-color: var(--hero);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero .monogram-avatar {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  border: 5px solid #ffffff;
+  box-shadow: 0 12px 28px rgba(11, 18, 32, 0.16);
+  letter-spacing: 1px;
+}
+
+/* ---------- Section rhythm ---------- */
+.section-alt {
+  background-color: var(--paper);
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn-accent {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--accent-dark);
+  --bs-btn-hover-border-color: var(--accent-dark);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--accent-dark);
+  --bs-btn-active-border-color: var(--accent-dark);
+  --bs-btn-focus-shadow-rgb: 15, 118, 110;
+}
+
+.btn-outline-accent {
+  --bs-btn-color: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--accent);
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--accent);
+  --bs-btn-active-border-color: var(--accent);
+  --bs-btn-focus-shadow-rgb: 15, 118, 110;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.project-card {
+  border: 0;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1rem 2rem rgba(11, 18, 32, 0.14);
+}
+
+.project-cover {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 74px;
+  padding: 0 1.25rem;
+  background-color: var(--paper);
+  color: var(--accent);
+  border-bottom: 1px solid var(--line);
+  font-family: "Sora", system-ui, sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.project-cover::after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    transition: none;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Footer ---------- */
+footer {
+  border-top: 3px solid var(--accent);
+}
+
+/* Adds space above sections so the sticky navbar does not cover headings */
+section {
+  scroll-margin-top: 70px;
+}
